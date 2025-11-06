@@ -1,0 +1,52 @@
+@model BibliotecaSERONWeb.Domain.Dtos.CreateLibroDto
+
+@{
+ ViewData["Title"] = "Crear libro";
+}
+
+<h2>Crear libro</h2>
+
+<form asp-action="Create" method="post">
+ <div class="mb-3">
+ <label asp-for="Titulo" class="form-label"></label>
+ <input asp-for="Titulo" class="form-control" />
+ <span asp-validation-for="Titulo" class="text-danger"></span>
+ </div>
+
+ <div class="mb-3">
+ <label asp-for="ISBN" class="form-label"></label>
+ <input asp-for="ISBN" class="form-control" />
+ <span asp-validation-for="ISBN" class="text-danger"></span>
+ </div>
+
+ <div class="mb-3">
+ <label asp-for="AutorId" class="form-label">Autor</label>
+ <select asp-for="AutorId" class="form-select" asp-items="@(ViewData["Autores"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList)">
+ <option value="">Seleccione...</option>
+ </select>
+ <span asp-validation-for="AutorId" class="text-danger"></span>
+ </div>
+
+ <div class="mb-3">
+ <label asp-for="FechaPublicacion" class="form-label">Fecha publicación</label>
+ <input asp-for="FechaPublicacion" class="form-control" type="date" />
+ <span asp-validation-for="FechaPublicacion" class="text-danger"></span>
+ </div>
+
+ <div class="mb-3">
+ <label asp-for="Genero" class="form-label"></label>
+ <input asp-for="Genero" class="form-control" />
+ </div>
+
+ <div class="mb-3 form-check">
+ <input asp-for="IsAvailable" class="form-check-input" />
+ <label asp-for="IsAvailable" class="form-check-label">Disponible</label>
+ </div>
+
+ <button class="btn btn-primary" type="submit">Guardar</button>
+ <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts{
+ <partial name="_ValidationScriptsPartial" />
+}

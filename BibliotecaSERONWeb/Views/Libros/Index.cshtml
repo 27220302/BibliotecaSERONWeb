@@ -1,0 +1,80 @@
+@using X.PagedList.Mvc.Core
+@model X.PagedList.IPagedList<BibliotecaSERONWeb.Domain.Dtos.LibroDto>
+
+@{
+ ViewData["Title"] = "Libros";
+ var search = Context.Request.QueryString.HasValue ? Context.Request.Query["search"].ToString() : string.Empty;
+}
+
+<div class="d-flex justify-content-between mb-3">
+ <h2>Libros</h2>
+ <a class="btn btn-primary" asp-action="Create">Nuevo libro</a>
+</div>
+
+<form method="get" class="mb-3">
+ <div class="input-group">
+ <input type="text" name="search" value="@search" class="form-control" placeholder="Buscar por título o autor" />
+ <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+ </div>
+</form>
+
+<table id="librosTable" class="table table-striped">
+ <thead>
+ <tr>
+ <th>Título</th>
+ <th>Autor</th>
+ <th>Año</th>
+ <th>Género</th>
+ <th>Disponible</th>
+ <th></th>
+ </tr>
+ </thead>
+ <tbody>
+ @foreach(var item in Model)
+ {
+ <tr>
+ <td>@item.Titulo</td>
+ <td>@item.AutorNombre</td>
+ <td>@item.Ano</td>
+ <td>@item.Genero</td>
+ <td>@(item.IsAvailable ? "Sí" : "No")</td>
+ <td>
+ <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-secondary">Editar</a>
+ <button class="btn btn-sm btn-danger delete-btn" data-id="@item.Id">Eliminar</button>
+ </td>
+ </tr>
+ }
+ </tbody>
+</table>
+
+<div class="d-flex justify-content-center">
+ @Html.PagedListPager(Model, page => Url.Action("Index", new { page, search = search }))
+</div>
+
+@section Scripts{
+ <script>
+ $(document).ready(function(){
+ $('#librosTable').DataTable({
+ paging: true,
+ searching: true,
+ info: true
+ });
+
+ $('.delete-btn').on('click', function(){
+ var id = $(this).data('id');
+ Swal.fire({
+ title: '¿Eliminar libro?',
+ text: 'Esta acción no se puede deshacer.',
+ icon: 'warning',
+ showCancelButton: true,
+ confirmButtonText: 'Sí, eliminar',
+ cancelButtonText: 'Cancelar'
+ }).then((result) => {
+ if (result.isConfirmed) {
+ $('<form method="post" action="' + '@Url.Action("Delete")' + '/' + id + '"></form>').appendTo('body').submit();
+ }
+ });
+ });
+ });
+ </script>
+}

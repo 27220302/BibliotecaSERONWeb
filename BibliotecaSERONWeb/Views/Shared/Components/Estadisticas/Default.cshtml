@@ -1,0 +1,28 @@
+@model dynamic
+
+<div class="row mb-3">
+ <div class="col-md-4">
+ <div class="card text-white bg-success mb-3">
+ <div class="card-body">
+ <h5 class="card-title">Libros disponibles</h5>
+ <p class="card-text fs-3">@Model.Disponibles</p>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4">
+ <div class="card text-white bg-warning mb-3">
+ <div class="card-body">
+ <h5 class="card-title">Préstamos activos</h5>
+ <p class="card-text fs-3">@Model.PrestamosActivos</p>
+ </div>
+ </div>
+ </div>
+ <div class="col-md-4">
+ <div class="card text-white bg-info mb-3">
+ <div class="card-body">
+ <h5 class="card-title">Usuarios registrados</h5>
+ <p class="card-text fs-3">@Model.Usuarios</p>
+ </div>
+ </div>
+ </div>
+</div>

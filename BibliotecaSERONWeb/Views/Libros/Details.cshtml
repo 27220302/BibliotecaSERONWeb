@@ -1,0 +1,36 @@
+@model BibliotecaSERONWeb.Domain.Entities.Libro
+
+@{
+ ViewData["Title"] = "Detalle del libro";
+}
+
+<div class="row">
+ <div class="col-md-4">
+ <img src="/images/placeholder-book.png" class="img-fluid" alt="Portada" />
+ </div>
+ <div class="col-md-8">
+ <h2>@Model.Titulo</h2>
+ <p><strong>Autor:</strong> @Model.Autor?.Nombre</p>
+ <p><strong>Género:</strong> @Model.Genero</p>
+ <p><strong>ISBN:</strong> @Model.ISBN</p>
+ <p><strong>Editorial:</strong> @Model.Editorial</p>
+ <p><strong>Año:</strong> @(Model.FechaPublicacion?.Year.ToString() ?? "-")</p>
+ <p>
+ @if(Model.IsAvailable)
+ {
+ <span class="badge bg-success">Disponible</span>
+ }
+ else
+ {
+ <span class="badge bg-danger">No disponible</span>
+ }
+ </p>
+ <div class="mt-3">
+ <a asp-action="Index" class="btn btn-secondary">Volver</a>
+ @if(Model.IsAvailable)
+ {
+ <a asp-controller="Prestamos" asp-action="Create" class="btn btn-primary">Pedir préstamo</a>
+ }
+ </div>
+ </div>
+</div>

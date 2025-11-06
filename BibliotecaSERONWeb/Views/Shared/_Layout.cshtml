@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="utf-8" />
+ <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+ <title>@ViewData["Title"] - Biblioteca</title>
+ <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+ <link rel="stylesheet" href="https://cdn.datatables.net/1.13.5/css/dataTables.bootstrap5.min.css" />
+ <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+ <header>
+ <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+ <div class="container-fluid">
+ <a class="navbar-brand" asp-controller="Home" asp-action="Index">Biblioteca</a>
+ <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+ <span class="navbar-toggler-icon"></span>
+ </button>
+ <div class="collapse navbar-collapse" id="navbarNav">
+ <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+ <li class="nav-item">
+ <a class="nav-link" asp-controller="Home" asp-action="Index">Inicio</a>
+ </li>
+ <li class="nav-item">
+ <a class="nav-link" asp-controller="Libros" asp-action="Index">Catálogo</a>
+ </li>
+ <li class="nav-item">
+ <a class="nav-link" asp-controller="Prestamos" asp-action="Create">Préstamos</a>
+ </li>
+ </ul>
+ <ul class="navbar-nav">
+ @if (User.Identity?.IsAuthenticated ?? false)
+ {
+ <li class="nav-item">
+ <a class="nav-link" asp-area="Identity" asp-page="/Account/Manage/Index">Mi cuenta</a>
+ </li>
+ <li class="nav-item">
+ <a class="nav-link" asp-controller="Libros" asp-action="Index">Administración</a>
+ </li>
+ <li class="nav-item">
+ <form class="d-inline" method="post" asp-area="Identity" asp-page="/Account/Logout">
+ <button type="submit" class="nav-link btn btn-link">Cerrar sesión</button>
+ </form>
+ </li>
+ }
+ else
+ {
+ <li class="nav-item">
+ <a class="nav-link" asp-area="Identity" asp-page="/Account/Login">Iniciar sesión</a>
+ </li>
+ <li class="nav-item">
+ <a class="nav-link" asp-area="Identity" asp-page="/Account/Register">Registrarse</a>
+ </li>
+ }
+ </ul>
+ </div>
+ </div>
+ </nav>
+ </header>
+
+ <div class="container mt-4">
+ <main role="main" class="pb-3">
+ @await Component.InvokeAsync("Estadisticas")
+ @RenderBody()
+ </main>
+ </div>
+
+ <footer class="bg-light border-top mt-4">
+ <div class="container py-4">
+ <div class="row">
+ <div class="col-md-6">
+ <h5>Contacto</h5>
+ <p>Email: info@biblioteca.local<br />Tel: +34123456789</p>
+ </div>
+ <div class="col-md-6 text-md-end">
+ <h5>Síguenos</h5>
+ <a href="#" class="me-2">Twitter</a>
+ <a href="#" class="me-2">Facebook</a>
+ <a href="#">Instagram</a>
+ </div>
+ </div>
+ <div class="text-center mt-3">&copy;2025 Biblioteca</div>
+ </div>
+ </footer>
+
+ <script src="~/lib/jquery/dist/jquery.min.js"></script>
+ <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+ <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+ <script src="https://cdn.datatables.net/1.13.5/js/jquery.dataTables.min.js"></script>
+ <script src="https://cdn.datatables.net/1.13.5/js/dataTables.bootstrap5.min.js"></script>
+ <script src="~/js/site.js" asp-append-version="true"></script>
+ @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

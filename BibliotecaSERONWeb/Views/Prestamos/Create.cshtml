@@ -1,0 +1,94 @@
+@model object
+
+@{
+ ViewData["Title"] = "Registrar Préstamo";
+ var usuarios = ViewData["Usuarios"] as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+ var libros = ViewData["Libros"] as List<BibliotecaSERONWeb.Domain.Entities.Libro>;
+}
+
+<h2>Registrar Préstamo</h2>
+
+<form id="prestamoForm">
+ @Html.AntiForgeryToken()
+ <div class="mb-3">
+ <label for="usuario" class="form-label">Usuario</label>
+ <select id="usuario" class="form-select">
+ <option value="">Seleccione...</option>
+ @foreach(var u in usuarios!)
+ {
+ <option value="@u.Value">@u.Text</option>
+ }
+ </select>
+ </div>
+
+ <div class="mb-3">
+ <label class="form-label">Libros disponibles</label>
+ <div id="librosList" class="list-group">
+ @foreach(var l in libros!)
+ {
+ <div class="list-group-item d-flex justify-content-between align-items-center">
+ <div>
+ <strong>@l.Titulo</strong> <small class="text-muted">@l.Autor?.Nombre</small>
+ </div>
+ <button type="button" class="btn btn-sm btn-primary" onclick="addToCart(@l.Id, '@l.Titulo')">Agregar</button>
+ </div>
+ }
+ </div>
+ </div>
+
+ <h5>Carrito</h5>
+ <div id="cartContainer">
+ @await Html.PartialAsync("_CartPartial", new List<int>())
+ </div>
+
+ <div class="mb-3">
+ <button type="button" class="btn btn-success" onclick="submitLoan()">Confirmar préstamo</button>
+ <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Cancelar</a>
+ </div>
+</form>
+
+@section Scripts{
+ <script>
+ const cart = new Map();
+ function addToCart(id, title){
+ if(cart.has(id)) return Swal.fire('Ya está en el carrito', '', 'info');
+ cart.set(id, title);
+ renderCart();
+ }
+ function removeFromCart(id){
+ cart.delete(id);
+ renderCart();
+ }
+ function renderCart(){
+ const ul = document.getElementById('cartContainer');
+ fetch('@Url.Action("CartPartial","Home")')
+ .then(()=>{
+ // render custom HTML
+ let html = '<ul class="list-group">';
+ cart.forEach((title, id)=>{
+ html += `<li class="list-group-item d-flex justify-content-between align-items-center">${title}<button class="btn btn-sm btn-danger" onclick="removeFromCart(${id})">Eliminar</button></li>`;
+ });
+ html += '</ul>';
+ ul.innerHTML = html;
+ });
+ }
+ async function submitLoan(){
+ const usuarioId = parseInt(document.getElementById('usuario').value);
+ if(!usuarioId) return Swal.fire('Seleccione un usuario', '', 'warning');
+ if(cart.size ===0) return Swal.fire('Agregue al menos un libro', '', 'warning');
+ const libroIds = Array.from(cart.keys());
+ const token = document.querySelector('input[name="__RequestVerificationToken"]').value;
+ const resp = await fetch('@Url.Action("Create","Prestamos")', {
+ method:'POST',
+ headers: {'Content-Type':'application/json', 'RequestVerificationToken': token},
+ body: JSON.stringify({ usuarioId: usuarioId, libroIds: libroIds })
+ });
+ if(resp.ok){
+ Swal.fire('Préstamo registrado', '', 'success').then(()=> window.location.href='@Url.Action("Index","Home")');
+ } else {
+ const text = await resp.text();
+ Swal.fire('Error', text, 'error');
+ }
+ }
+ </script>
+}

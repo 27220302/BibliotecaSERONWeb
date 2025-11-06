@@ -1,0 +1,45 @@
+﻿@model IEnumerable<BibliotecaSERONWeb.Domain.Entities.Libro>
+
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="py-5 bg-light rounded-3 mb-4">
+    <div class="container">
+        <h1 class="display-5">Bienvenido a la Biblioteca</h1>
+        <p class="lead">Explora nuestro catálogo público y encuentra tu próxima lectura.</p>
+        <p class="mb-0">Consulta los libros más recientes y su disponibilidad.</p>
+    </div>
+</div>
+
+<div class="container">
+    <h2 class="mb-4">Catálogo destacado</h2>
+    <div class="row">
+        @foreach(var libro in Model)
+        {
+            <div class="col-sm-6 col-md-4 col-lg-3 mb-4">
+                <div class="card h-100 shadow-sm">
+                    <img src="/images/placeholder-book.svg" class="card-img-top" alt="Portada" />
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@libro.Titulo</h5>
+                        <p class="card-text mb-1"><small class="text-muted">@libro.Autor?.Nombre</small></p>
+                        <p class="card-text mb-2"><small class="text-muted">@libro.Genero</small></p>
+                        <div class="mt-auto d-flex justify-content-between align-items-center">
+                            <div>
+                                @if(libro.IsAvailable)
+                                {
+                                    <span class="badge bg-success">Disponible</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger">No disponible</span>
+                                }
+                            </div>
+                            <a asp-controller="Libros" asp-action="Details" asp-route-id="@libro.Id" class="btn btn-sm btn-outline-primary">Ver detalles</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
